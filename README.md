@@ -15,17 +15,3 @@
 - **管理员后台**：网站上线后，**首个注册的账号将自动获得管理员权限**（也可通过环境变量 `ADMIN_USERNAME` 与 `ADMIN_PASSWORD` 指定）。管理员登录后顶部会出现「管理后台」，可查看所有用户的训练效果对比与曲线，或重置密码。
 - **家属远程查看**：个人「训练报告」页面支持一键生成只读分享链接（`/share/<token>`），家人无需登录即可在手机上实时查看训练进展。
 
-## 外网部署方式
-
-### 方式一：Render 免费云托管（无需买服务器和域名）
-仓库已内置 [render.yaml](render.yaml) 与 [Dockerfile](Dockerfile)，在 Render 中选择 **New + → Blueprint** 关联本仓库即可自动部署并获得 `https://` 公网地址。
-
-### 方式二：本地运行 + Cloudflare Tunnel（零成本，数据存在本地）
-1. 双击 [启动网站.bat](启动网站.bat)（或运行 `npm run build && npm start`）启动本地服务 `http://localhost:3001`。
-2. 运行 `cloudflared tunnel --url http://localhost:3001` 即可生成临时公网 `https://` 地址。
-
-### 方式三：自有云服务器 Docker 部署
-```bash
-docker compose up -d --build
-```
-部署前请修改 `docker-compose.yml` 中的 `JWT_SECRET`。
